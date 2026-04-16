@@ -1,6 +1,8 @@
 package io.redskap.swagger.brake.maven;
 
-import com.google.common.collect.ImmutableSet;
+import java.util.Collections;
+import java.util.Locale;
+
 import io.redskap.swagger.brake.runner.Options;
 import io.redskap.swagger.brake.runner.OutputFormat;
 
@@ -14,12 +16,12 @@ public class OptionsFactory {
         options.setArtifactId(parameter.getArtifactId());
         options.setNewApiPath(parameter.getNewApi());
         options.setOutputFilePath(parameter.getOutputFilePath());
-        options.setOutputFormats(ImmutableSet.of(resolveOutputFormat(parameter)));
+        options.setOutputFormats(Collections.singleton(resolveOutputFormat(parameter)));
         options.setDeprecatedApiDeletionAllowed(parameter.getDeprecatedApiDeletionAllowed());
         return options;
     }
 
     private static OutputFormat resolveOutputFormat(RunnerParameter parameter) {
-        return OutputFormat.valueOf(parameter.getOutputFormat().toUpperCase());
+        return OutputFormat.valueOf(parameter.getOutputFormat().toUpperCase(Locale.ROOT));
     }
 }

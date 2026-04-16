@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.ToString;
 
 @Getter
-@ToString
+@ToString(exclude = {"mavenRepoUsername", "mavenRepoPassword"})
 @Builder
 public class RunnerParameter {
     private String newApi;
